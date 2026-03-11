@@ -1,0 +1,6 @@
+@Shopping_HostAddress = http://localhost:5228
+
+GET {{Shopping_HostAddress}}/product/
+Accept: application/json
+
+###
