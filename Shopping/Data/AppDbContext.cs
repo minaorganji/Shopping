@@ -10,5 +10,6 @@ namespace Shopping.Data
         }
 
         public DbSet<Product> Products { get; set; }
+        public DbSet<ProductGroup> ProductGroups { get; set; }
     }
 }

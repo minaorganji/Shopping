@@ -6,16 +6,11 @@ using Shopping.Models;
 
 namespace Shopping.Services
 {
-    public class ProductService : IProductService
+    public class ProductService(AppDbContext context) : IProductService
     {
-        private readonly AppDbContext _context;
-        public ProductService(AppDbContext context)
-        {
-            _context = context;
-        }
         public async Task<ProductDto?> GetProductByIdAsync(int id)
         {
-            var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
+            var product = await context.Products.FirstOrDefaultAsync(p => p.Id == id);
             if (product == null)
             {
                 return null;
@@ -32,7 +27,7 @@ namespace Shopping.Services
 
         public async Task<List<ProductDto>> GetAllProductAsync()
         {
-            var products = await _context.Products.Select(p => new ProductDto
+            var products = await context.Products.Select(p => new ProductDto
             {
                 Id = p.Id,
                 Name = p.Name,
@@ -49,8 +44,8 @@ namespace Shopping.Services
                 Description = createProductDto.Description,
                 Price = createProductDto.Price
             };
-            _context.Products.Add(product);
-            await _context.SaveChangesAsync();
+            context.Products.Add(product);
+            await context.SaveChangesAsync();
             return new ProductDto
             {
                 Id = product.Id,
@@ -61,7 +56,7 @@ namespace Shopping.Services
         }
         public async Task<ProductDto?> UpdateProductAsync(UpdateProductDto updateProductDto)
         {
-            var existingProduct = await _context.Products.FindAsync(updateProductDto.Id);
+            var existingProduct = await context.Products.FindAsync(updateProductDto.Id);
             if (existingProduct == null)
             {
                 return null;
@@ -69,7 +64,7 @@ namespace Shopping.Services
             existingProduct.Name = updateProductDto.Name;
             existingProduct.Description = updateProductDto.Description;
             existingProduct.Price = updateProductDto.Price;
-            await _context.SaveChangesAsync();
+            await context.SaveChangesAsync();
             return new ProductDto
             {
                 Id = existingProduct.Id,
@@ -82,9 +77,9 @@ namespace Shopping.Services
 
         public async Task<bool> DeleteProductAsync(int id)
         {
-            var product = await _context.Products.FindAsync(id);
-            _context.Products.Remove(product);
-            await _context.SaveChangesAsync();
+            var product = await context.Products.FindAsync(id);
+            context.Products.Remove(product);
+            await context.SaveChangesAsync();
             return true;
         }
     }
