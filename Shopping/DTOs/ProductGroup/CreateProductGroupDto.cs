@@ -1,8 +1,6 @@
 ﻿namespace Shopping.DTOs.ProductGroup
 {
-    public class CreateProductGroupDto
+    public class CreateProductGroupDto : ProductGroupDto
     {
-        public string Name { get; set; } = string.Empty;
-        public string Description { get; set; } = string.Empty;
     }
 }

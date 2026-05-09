@@ -61,9 +61,10 @@ namespace Shopping.Services
             {
                 return null;
             }
-            existingProduct.Name = updateProductDto.Name;
-            existingProduct.Description = updateProductDto.Description;
-            existingProduct.Price = updateProductDto.Price;
+            if (updateProductDto.Name != null || updateProductDto.Name != "") { existingProduct.Name = updateProductDto.Name; }
+            if (updateProductDto.Description != null || updateProductDto.Description != "") { existingProduct.Description = updateProductDto.Description; }
+            if (updateProductDto.Price != 0) { existingProduct.Price = updateProductDto.Price; }
+
             await context.SaveChangesAsync();
             return new ProductDto
             {
