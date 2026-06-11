@@ -7,7 +7,7 @@ namespace Shopping.Services
         Task<ProductGroupDto?> GetByIdAsync(int id);
         Task<List<ProductGroupDto>> GetAllAsync();
         Task<ProductGroupDto> CreateAsync(CreateProductGroupDto createProductGroupDto);
-        Task<ProductGroupDto> UpdateAsync(UpdateProductGroupDto updateProductGroupDto);
+        Task<ProductGroupDto?> UpdateAsync(UpdateProductGroupDto updateProductGroupDto);
         Task<bool> DeleteAsync(int id);
 
     }

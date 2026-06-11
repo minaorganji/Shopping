@@ -6,9 +6,9 @@
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public decimal Price { get; set; }
-        public string Image { get; set; } = string.Empty;
-        public int? GroupId { get; set; }
-        public ProductGroup Group { get; set; }
+        // Use ProductGroupId to match migrations and conventional FK name
+        public int? ProductGroupId { get; set; }
+        public ProductGroup? ProductGroup { get; set; }
 
     }
 }

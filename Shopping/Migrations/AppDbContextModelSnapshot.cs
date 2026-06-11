@@ -241,6 +241,7 @@ namespace Shopping.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int?>("ProductGroupId")
@@ -327,9 +328,12 @@ namespace Shopping.Migrations
 
             modelBuilder.Entity("Shopping.Models.Product", b =>
                 {
-                    b.HasOne("Shopping.Models.ProductGroup", null)
+                    b.HasOne("Shopping.Models.ProductGroup", "ProductGroup")
                         .WithMany("Products")
-                        .HasForeignKey("ProductGroupId");
+                        .HasForeignKey("ProductGroupId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ProductGroup");
                 });
 
             modelBuilder.Entity("Shopping.Models.ProductGroup", b =>
